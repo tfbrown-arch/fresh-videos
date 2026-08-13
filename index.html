@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>r/indieheads Fresh Video Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              surface: {
+                50: '#1a1a1a',
+                100: '#222222',
+                200: '#2a2a2a',
+                300: '#333333',
+                400: '#444444',
+                500: '#555555',
+              },
+              yt: {
+                red: '#ff0000',
+                redHover: '#cc0000',
+                redSoft: '#ff4444',
+                redDark: '#990000',
+                redGlow: 'rgba(255,0,0,0.15)',
+              },
+              txt: {
+                primary: '#ffffff',
+                secondary: '#aaaaaa',
+                muted: '#777777',
+                dim: '#555555',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        background-color: #0f0f0f;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      .card-item {
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+        border: 1px solid transparent;
+      }
+      .thumb-link {
+        display: block;
+        width: 120px;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #000;
+        flex-shrink: 0;
+        cursor: pointer;
+        padding: 0;
+        border: none;
+      }
+      .thumb-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      @media (max-width: 640px) {
+        .thumb-link { width: 88px; }
+      }
+      .card-item:hover {
+        transform: translateY(-2px);
+        border-color: #ff0000;
+        box-shadow: 0 4px 20px rgba(255, 0, 0, 0.08);
+      }
+      .card-item.watched {
+        opacity: 0.45;
+      }
+      .card-item.watched:hover {
+        opacity: 0.65;
+        border-color: #22c55e;
+        box-shadow: 0 4px 20px rgba(34, 197, 94, 0.08);
+      }
+      .watch-btn {
+        transition: background-color 0.2s ease, transform 0.15s ease;
+      }
+      .watch-btn:hover {
+        background-color: #cc0000;
+        transform: scale(1.05);
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: #ff0000;
+        box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.15);
+      }
+      .url-link {
+        transition: color 0.15s ease;
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        text-align: left;
+      }
+      .url-link:hover {
+        color: #ff4444;
+      }
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #0f0f0f; }
+      ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #555; }
+      .fade-in { animation: fadeIn 0.3s ease forwards; opacity: 0; }
+      @keyframes fadeIn {
+        to { opacity: 1; }
+      }
+      /* Custom checkbox styles */
+      .watched-checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #555;
+        border-radius: 4px;
+        background: transparent;
+        cursor: pointer;
+        position: relative;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+      .watched-checkbox:hover {
+        border-color: #22c55e;
+      }
+      .watched-checkbox:checked {
+        background-color: #22c55e;
+        border-color: #22c55e;
+      }
+      .watched-checkbox:checked::after {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 1px;
+        width: 6px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      .watched-badge {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #22c55e;
+        background: rgba(34, 197, 94, 0.12);
+        padding: 2px 8px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+      .card-item.watched .watched-badge {
+        display: inline-flex;
+      }
+      .clear-all-btn {
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .clear-all-btn:hover {
+        background-color: rgba(255, 68, 68, 0.15);
+        color: #ff4444;
+      }
+      .date-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 500;
+        color: #777777;
+        background: rgba(119, 119, 119, 0.12);
+        padding: 1px 7px;
+        border-radius: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .score-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 500;
+        color: #f97316;
+        background: rgba(249, 115, 22, 0.10);
+        padding: 1px 7px;
+        border-radius: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media (max-width: 640px) {
+        .card-actions {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 8px !important;
+        }
+      }
+
+      /* Import Modal */
+      #import-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0,0,0,0.75);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      #import-modal.open {
+        display: flex;
+      }
+      #import-panel {
+        background: #1c1c1c;
+        border: 1px solid #444;
+        border-radius: 14px;
+        width: 100%;
+        max-width: 580px;
+        max-height: 88vh;
+        overflow-y: auto;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      #import-panel h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+      }
+      #import-panel p {
+        font-size: 0.85rem;
+        color: #aaa;
+        margin: 0;
+      }
+      #import-textarea {
+        width: 100%;
+        min-height: 200px;
+        background: #111;
+        border: 1px solid #444;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 12px;
+        font-family: monospace;
+        padding: 10px;
+        resize: vertical;
+        box-sizing: border-box;
+      }
+      #import-textarea:focus {
+        outline: none;
+        border-color: #e00;
+      }
+      #import-error {
+        color: #f87171;
+        font-size: 0.8rem;
+        display: none;
+      }
+      #import-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      #import-cancel-btn {
+        padding: 8px 18px;
+        border-radius: 8px;
+        border: 1px solid #555;
+        background: transparent;
+        color: #aaa;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      #import-cancel-btn:hover { background: #333; color: #fff; }
+      #import-submit-btn {
+        padding: 8px 20px;
+        border-radius: 8px;
+        border: none;
+        background: #e00;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      #import-submit-btn:hover { background: #c00; }
+
+      /* Toast */
+      .toast-container {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 200;
+        pointer-events: none;
+      }
+      .toast {
+        background: #222;
+        border: 1px solid #333;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        pointer-events: auto;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.success {
+        border-color: #22c55e;
+        color: #22c55e;
+      }
+      .toast.error {
+        border-color: #ef4444;
+        color: #ef4444;
+      }
+
+      /* Sort bar */
+      #sort-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .sort-btn {
+        padding: 4px 12px;
+        border-radius: 20px;
+        border: 1px solid #444;
+        background: transparent;
+        color: #aaa;
+        font-size: 0.78rem;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .sort-btn:hover { border-color: #888; color: #fff; }
+      .sort-btn.active { background: #e00; border-color: #e00; color: #fff; font-weight: 600; }
+    </style>
+  </head>
+  <body data-id="0" class="min-h-screen flex flex-col">
+    <app-icon data-id="1" hidden data-icon="music" data-palette="Red"></app-icon>
+
+    <!-- Header -->
+    <header data-id="2" class="sticky top-0 z-50 bg-[#0f0f0f]/95 backdrop-blur-sm border-b border-surface-300/50">
+      <div data-id="3" class="max-w-5xl mx-auto px-4 md:px-6 py-5">
+        <div data-id="4" class="flex items-center gap-3 mb-1">
+          <svg data-id="5" class="w-8 h-8 flex-shrink-0" viewBox="0 0 28 20" fill="none">
+            <rect data-id="6" width="28" height="20" rx="4" fill="#FF0000"/>
+            <polygon data-id="7" points="11,5 11,15 20,10" fill="#ffffff"/>
+          </svg>
+          <h1 data-id="8" class="text-xl md:text-2xl font-bold text-txt-primary tracking-tight flex-1">
+            r/indieheads — Fresh Videos
+          </h1>
+          <button data-id="9" id="import-json-btn" title="Manual fallback — new videos are added automatically by a scheduled check" class="inline-flex items-center gap-2 bg-surface-200 hover:bg-surface-300 text-txt-secondary hover:text-txt-primary border border-surface-300/60 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex-shrink-0">
+            <i data-id="10" data-lucide="upload" class="w-4 h-4"></i>
+            <span data-id="11" class="hidden sm:inline">Manual Import</span>
+            <span data-id="12" class="sm:hidden">Import</span>
+          </button>
+        </div>
+        <p data-id="13" class="text-sm text-txt-muted ml-11">
+          <span data-id="14" id="video-count">…</span> music videos
+          <span id="last-updated-label" class="ml-2 text-txt-dim"></span>
+        </p>
+      </div>
+    </header>
+
+    <!-- Import Modal -->
+    <div data-id="15" id="import-modal">
+      <div data-id="16" id="import-panel">
+        <div data-id="17" style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 data-id="18">Import Reddit JSON</h2>
+          <button data-id="19" id="import-close-x" style="background:none;border:none;color:#aaa;cursor:pointer;font-size:1.2rem;line-height:1;" title="Close">&times;</button>
+        </div>
+        <p data-id="20">Paste JSON from a Reddit r/indieheads <strong data-id="21" style="color:#fff">[FRESH VIDEO]</strong> search URL to add new videos.</p>
+        <textarea data-id="22" id="import-textarea" placeholder="Paste Reddit JSON here..."></textarea>
+        <div data-id="23" id="import-error"></div>
+        <div data-id="24" id="import-footer">
+          <button data-id="25" id="import-cancel-btn">Cancel</button>
+          <button data-id="26" id="import-submit-btn">Import</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div data-id="27" class="toast-container">
+      <div data-id="28" id="toast" class="toast"></div>
+    </div>
+
+    <!-- Search Bar -->
+    <div data-id="29" class="max-w-5xl mx-auto w-full px-4 md:px-6 py-4">
+      <div data-id="30" class="relative">
+        <i data-id="31" data-lucide="search" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-txt-muted pointer-events-none"></i>
+        <input data-id="32"
+          type="text"
+          id="search-input"
+          placeholder="Filter by title, video ID, or URL…"
+          class="search-input w-full bg-surface-100 border border-surface-300 rounded-xl pl-12 pr-10 py-3 text-sm text-txt-primary placeholder-txt-dim focus:bg-surface-50 transition-colors"
+        />
+        <button data-id="33" id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-surface-300 transition-colors text-txt-muted">
+          <i data-id="34" data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p data-id="35" id="filter-status" class="text-xs text-txt-muted mt-2 hidden"></p>
+
+      <!-- Stats Bar -->
+      <div data-id="36" id="stats-bar" class="flex items-center gap-3 mt-3 bg-surface-100 border border-surface-300/60 rounded-xl px-4 py-2.5">
+        <div data-id="37" class="flex items-center gap-2 flex-1 min-w-0">
+          <i data-id="38" data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0"></i>
+          <span data-id="39" id="watched-stats" class="text-sm text-txt-secondary font-medium">
+            <span data-id="40" id="watched-count" class="text-green-400 font-bold">0</span>
+            <span data-id="41" class="text-txt-dim">/</span>
+            <span data-id="42" id="total-count-stat" class="text-txt-muted">…</span>
+            <span data-id="43" class="text-txt-muted ml-1">watched</span>
+          </span>
+          <div data-id="44" class="flex-1 h-1.5 bg-surface-300 rounded-full ml-2 max-w-[160px] overflow-hidden">
+            <div data-id="45" id="watched-progress" class="h-full bg-green-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <button data-id="46" id="clear-all-watched" class="clear-all-btn flex-shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-txt-muted px-3 py-1.5 rounded-lg border border-surface-300/60 transition-colors">
+          <i data-id="47" data-lucide="rotate-ccw" class="w-3 h-3"></i>
+          Clear all
+        </button>
+      </div>
+    </div>
+
+    <!-- Video List -->
+    <main data-id="48" class="flex-1 max-w-5xl mx-auto w-full px-4 md:px-6 pb-8">
+      <!-- Sort Bar -->
+      <div data-id="49" id="sort-bar">
+        <span data-id="50" style="font-size:0.8rem;color:#888;margin-right:8px;">Sort by:</span>
+        <button data-id="51" class="sort-btn active" data-sort="date-desc">Newest</button>
+        <button data-id="52" class="sort-btn" data-sort="date-asc">Oldest</button>
+        <button data-id="53" class="sort-btn" data-sort="score">Top</button>
+      </div>
+
+      <div data-id="54" id="video-list" class="flex flex-col gap-2">
+        <!-- Cards injected by JS -->
+      </div>
+      <div data-id="55" id="no-results" class="hidden text-center py-16">
+        <i data-id="56" data-lucide="search-x" class="w-12 h-12 text-txt-dim mx-auto mb-4"></i>
+        <p data-id="57" class="text-txt-muted text-lg font-medium">No videos match your filter</p>
+        <p data-id="58" class="text-txt-dim text-sm mt-1">Try a different search term</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer data-id="59" class="border-t border-surface-300/50 py-6 mt-auto text-center">
+      <p data-id="60" class="text-xs text-txt-dim">
+        <span data-id="61" id="footer-count">…</span> videos sourced from r/indieheads
+      </p>
+      <p data-id="62" class="text-xs text-txt-dim mt-1">Originally made by Copilot &middot; auto-updated daily via GitHub Actions</p>
+    </footer>
+
+    <script>
+      // Guard lucide so a CDN failure does not break the rest of this script block
+      function safeCreateIcons() {
+        if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+          lucide.createIcons();
+        }
+      }
+
+      // Populated at runtime from data.json (kept fresh by a scheduled
+      // GitHub Action that queries Reddit's official OAuth API).
+      let VIDEO_DATA = {};
+      let VIDEO_DATES = {};
+      let VIDEO_SCORES = {};
+
+      // Sort state
+      let currentSort = 'date-desc';
+
+      // Safe default for videos array
+      let videos = [];
+      try {
+        videos = Object.keys(VIDEO_DATES).sort(function(a, b) { return (VIDEO_DATES[b] || 0) - (VIDEO_DATES[a] || 0); });
+      } catch(e) { videos = []; }
+
+      function rebuildVideosArray() {
+        try {
+          videos = Object.keys(VIDEO_DATES).sort(function(a, b) { return (VIDEO_DATES[b] || 0) - (VIDEO_DATES[a] || 0); });
+        } catch(e) {
+          // If sorting fails, at least get the keys unsorted
+          try { videos = Object.keys(VIDEO_DATES); } catch(e2) { videos = []; }
+        }
+      }
+
+      function getSortedVideos() {
+        var allIds = Object.keys(VIDEO_DATES);
+        if (currentSort === 'date-desc') {
+          return allIds.sort(function(a, b) { return (VIDEO_DATES[b] || 0) - (VIDEO_DATES[a] || 0); });
+        } else if (currentSort === 'date-asc') {
+          return allIds.sort(function(a, b) { return (VIDEO_DATES[a] || 0) - (VIDEO_DATES[b] || 0); });
+        } else if (currentSort === 'score') {
+          return allIds.sort(function(a, b) {
+            var sa = VIDEO_SCORES[a];
+            var sb = VIDEO_SCORES[b];
+            if (sa == null && sb == null) return (VIDEO_DATES[b] || 0) - (VIDEO_DATES[a] || 0);
+            if (sa == null) return 1;
+            if (sb == null) return -1;
+            if (sb !== sa) return sb - sa;
+            return (VIDEO_DATES[b] || 0) - (VIDEO_DATES[a] || 0);
+          });
+        }
+        return allIds;
+      }
+
+      function timeAgo(ts) {
+        if (!ts) return '';
+        var now = Math.floor(Date.now() / 1000);
+        var diff = now - ts;
+        if (diff < 0) return 'Just now';
+        var days = Math.floor(diff / 86400);
+        if (days === 0) return 'Today';
+        if (days === 1) return 'Yesterday';
+        if (days < 7) return days + 'd ago';
+        if (days < 30) return Math.floor(days / 7) + 'w ago';
+        if (days < 365) return Math.floor(days / 30) + 'mo ago';
+        return Math.floor(days / 365) + 'y ago';
+      }
+
+      // Watched state + manually-imported extras, persisted in localStorage
+      // (this site is plain static hosting, no backend, so state lives in
+      // the visitor's own browser).
+      var LS_WATCHED_KEY = 'freshVideos.watched';
+      var LS_IMPORTED_KEY = 'freshVideos.imported';
+      var watchedSet = new Set();
+
+      var listEl = document.getElementById('video-list');
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('clear-search');
+      var filterStatus = document.getElementById('filter-status');
+      var noResults = document.getElementById('no-results');
+      var videoCountEl = document.getElementById('video-count');
+      var footerCountEl = document.getElementById('footer-count');
+      var watchedCountEl = document.getElementById('watched-count');
+      var totalCountStatEl = document.getElementById('total-count-stat');
+      var watchedProgressEl = document.getElementById('watched-progress');
+      var clearAllWatchedBtn = document.getElementById('clear-all-watched');
+      var toastEl = document.getElementById('toast');
+
+      function getUrl(id) {
+        return 'https://www.youtube.com/watch?v=' + id;
+      }
+
+      function getTitle(id) {
+        return VIDEO_DATA[id] || id;
+      }
+
+      function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function htmlUnescape(str) {
+        var doc = new DOMParser().parseFromString(str, 'text/html');
+        return doc.documentElement.textContent;
+      }
+
+      function openAndMarkWatched(id, url) {
+        markAsWatched(id);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      function updateCounts() {
+        var total = videos.length;
+        footerCountEl.textContent = total;
+        totalCountStatEl.textContent = total;
+      }
+
+      function updateWatchedStats() {
+        var validWatched = Array.from(watchedSet).filter(function(id) { return VIDEO_DATES[id] != null; });
+        var count = validWatched.length;
+        watchedCountEl.textContent = count;
+        var total = videos.length;
+        var pct = total > 0 ? Math.min((count / total) * 100, 100) : 0;
+        watchedProgressEl.style.width = pct + '%';
+      }
+
+      function saveWatchedState() {
+        try {
+          localStorage.setItem(LS_WATCHED_KEY, JSON.stringify(Array.from(watchedSet)));
+        } catch (e) { /* private-browsing / storage disabled: fail silently */ }
+      }
+
+      function loadWatched() {
+        try {
+          var raw = localStorage.getItem(LS_WATCHED_KEY);
+          if (raw) {
+            JSON.parse(raw).forEach(function(id) { watchedSet.add(id); });
+          }
+        } catch (e) { /* fallback silently */ }
+      }
+
+      function loadImportedExtras() {
+        try {
+          var raw = localStorage.getItem(LS_IMPORTED_KEY);
+          if (!raw) return;
+          var extra = JSON.parse(raw);
+          Object.keys(extra.videos || {}).forEach(function(id) {
+            if (!VIDEO_DATA[id]) VIDEO_DATA[id] = extra.videos[id];
+            if (extra.dates && extra.dates[id] != null && VIDEO_DATES[id] == null) {
+              VIDEO_DATES[id] = extra.dates[id];
+            }
+            if (extra.scores && extra.scores[id] != null && VIDEO_SCORES[id] == null) {
+              VIDEO_SCORES[id] = extra.scores[id];
+            }
+          });
+        } catch (e) { /* fallback silently */ }
+      }
+
+      function persistImportedExtra(videoId, title, timestamp, score) {
+        try {
+          var raw = localStorage.getItem(LS_IMPORTED_KEY);
+          var extra = raw ? JSON.parse(raw) : { videos: {}, dates: {}, scores: {} };
+          extra.videos = extra.videos || {};
+          extra.dates = extra.dates || {};
+          extra.scores = extra.scores || {};
+          extra.videos[videoId] = title;
+          extra.dates[videoId] = timestamp;
+          if (score != null) extra.scores[videoId] = score;
+          localStorage.setItem(LS_IMPORTED_KEY, JSON.stringify(extra));
+        } catch (e) { /* fallback silently */ }
+      }
+
+      function clearAllWatched() {
+        watchedSet.clear();
+        saveWatchedState();
+        updateWatchedStats();
+        document.querySelectorAll('.card-item').forEach(function(card) {
+          card.classList.remove('watched');
+          var cb = card.querySelector('.watched-checkbox');
+          if (cb) cb.checked = false;
+        });
+      }
+
+      function markAsWatched(videoId) {
+        if (watchedSet.has(videoId)) return;
+        watchedSet.add(videoId);
+        saveWatchedState();
+        var card = listEl.querySelector('.card-item[data-video-id="' + CSS.escape(videoId) + '"]');
+        if (card) {
+          card.classList.add('watched');
+          var cb = card.querySelector('.watched-checkbox');
+          if (cb) cb.checked = true;
+        }
+        updateWatchedStats();
+      }
+
+      function buildCard(id, index) {
+        var url = getUrl(id);
+        var title = getTitle(id);
+        var num = String(index).padStart(2, '0');
+        var isWatched = watchedSet.has(id);
+        var dateTs = VIDEO_DATES[id];
+        var dateLabel = timeAgo(dateTs);
+        var score = VIDEO_SCORES[id];
+
+        var card = document.createElement('div');
+        card.className = 'card-item bg-surface-100 rounded-xl overflow-hidden fade-in' + (isWatched ? ' watched' : '');
+        card.dataset.id = id.toLowerCase();
+        card.dataset.videoId = id;
+        card.dataset.url = url.toLowerCase();
+        card.dataset.title = title.toLowerCase();
+        card.style.animationDelay = Math.min(index * 15, 600) + 'ms';
+
+        var dateBadgeHtml = dateLabel ? '<span class="date-badge">' + escapeHtml(dateLabel) + '</span>' : '';
+        var scoreBadgeHtml = (score != null && score > 0) ? '<span class="score-badge">\u2191 ' + score + '</span>' : '';
+
+        card.innerHTML =
+          '<div class="flex flex-row items-center gap-3 px-4 py-3">' +
+            '<button type="button" class="open-link thumb-link" data-video-id="' + escapeHtml(id) + '" data-url="' + escapeHtml(url) + '">' +
+              '<img class="thumb-img" src="https://img.youtube.com/vi/' + encodeURIComponent(id) + '/mqdefault.jpg" alt="" loading="lazy" data-fallback="0" />' +
+            '</button>' +
+            '<span class="text-[11px] font-bold text-yt-red bg-yt-red/10 rounded px-1.5 py-0.5 flex-shrink-0 tabular-nums leading-tight">' + num + '</span>' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                '<h3 class="text-sm font-bold text-txt-primary leading-snug truncate">' + escapeHtml(title) + '</h3>' +
+                '<span class="watched-badge">\u2713 Watched</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 mt-0.5">' +
+                '<button type="button" class="open-link url-link text-xs text-txt-muted block truncate" data-video-id="' + escapeHtml(id) + '" data-url="' + escapeHtml(url) + '">' + escapeHtml(url) + '</button>' +
+                dateBadgeHtml +
+                scoreBadgeHtml +
+              '</div>' +
+            '</div>' +
+            '<div class="card-actions flex items-center gap-3 flex-shrink-0">' +
+              '<button type="button" class="open-link watch-btn flex-shrink-0 inline-flex items-center gap-2 bg-yt-red text-white text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer" data-video-id="' + escapeHtml(id) + '" data-url="' + escapeHtml(url) + '">' +
+                '<span class="text-sm leading-none">\u25B6</span> Watch' +
+              '</button>' +
+              '<label class="flex items-center gap-2 cursor-pointer select-none flex-shrink-0">' +
+                '<input type="checkbox" class="watched-checkbox" data-video-id="' + escapeHtml(id) + '"' + (isWatched ? ' checked' : '') + ' />' +
+                '<span class="text-xs text-txt-muted">Watched</span>' +
+              '</label>' +
+            '</div>' +
+          '</div>';
+
+        return card;
+      }
+
+      function renderList(filter) {
+        filter = filter || '';
+        listEl.innerHTML = '';
+        var term = filter.toLowerCase().trim();
+        var visibleCount = 0;
+
+        var sorted = getSortedVideos();
+
+        sorted.forEach(function(id, i) {
+          var url = getUrl(id).toLowerCase();
+          var idLower = id.toLowerCase();
+          var titleLower = getTitle(id).toLowerCase();
+
+          if (term && url.indexOf(term) === -1 && idLower.indexOf(term) === -1 && titleLower.indexOf(term) === -1) {
+            return;
+          }
+
+          visibleCount++;
+          listEl.appendChild(buildCard(id, visibleCount));
+        });
+
+        if (visibleCount === 0) {
+          noResults.classList.remove('hidden');
+        } else {
+          noResults.classList.add('hidden');
+        }
+
+        if (term) {
+          filterStatus.classList.remove('hidden');
+          filterStatus.textContent = 'Showing ' + visibleCount + ' of ' + videos.length + ' videos';
+          videoCountEl.textContent = visibleCount;
+        } else {
+          filterStatus.classList.add('hidden');
+          videoCountEl.textContent = videos.length;
+        }
+
+        // Attach checkbox listeners
+        listEl.querySelectorAll('.watched-checkbox').forEach(function(cb) {
+          cb.addEventListener('change', function() {
+            var videoId = this.dataset.videoId;
+            var card = this.closest('.card-item');
+            if (this.checked) {
+              watchedSet.add(videoId);
+              card.classList.add('watched');
+            } else {
+              watchedSet.delete(videoId);
+              card.classList.remove('watched');
+            }
+            saveWatchedState();
+            updateWatchedStats();
+          });
+        });
+
+        // Attach fallback handling for thumbnails that fail to load
+        listEl.querySelectorAll('.thumb-img').forEach(function(img) {
+          img.addEventListener('error', function() {
+            var attempt = this.dataset.fallback || '0';
+            if (attempt === '0') {
+              this.dataset.fallback = '1';
+              this.src = this.src.replace('mqdefault.jpg', 'hqdefault.jpg');
+            } else {
+              var link = this.closest('.thumb-link');
+              if (link) link.style.display = 'none';
+            }
+          });
+        });
+
+        // Attach open-link listeners to Watch buttons, URL links, and thumbnails
+        listEl.querySelectorAll('.open-link').forEach(function(link) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            var videoId = this.dataset.videoId;
+            var videoUrl = this.dataset.url;
+            if (videoId && videoUrl) {
+              openAndMarkWatched(videoId, videoUrl);
+            }
+          });
+        });
+
+        updateCounts();
+        updateWatchedStats();
+        safeCreateIcons();
+      }
+
+      // Toast
+      var toastTimeout;
+      function showToast(message, type) {
+        type = type || 'success';
+        clearTimeout(toastTimeout);
+        toastEl.textContent = message;
+        toastEl.className = 'toast ' + type;
+        requestAnimationFrame(function() {
+          toastEl.classList.add('show');
+        });
+        toastTimeout = setTimeout(function() {
+          toastEl.classList.remove('show');
+        }, 3000);
+      }
+
+      // ── Sort Buttons ──
+      document.querySelectorAll('.sort-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var sort = this.dataset.sort;
+
+          document.querySelectorAll('.sort-btn').forEach(function(b) { b.classList.remove('active'); });
+          this.classList.add('active');
+
+          currentSort = sort;
+          renderList(searchInput.value);
+        });
+      });
+
+      // ── Import Modal ──
+      var importModal = document.getElementById('import-modal');
+      var importTextarea = document.getElementById('import-textarea');
+      var importError = document.getElementById('import-error');
+
+      function openImportModal() {
+        importTextarea.value = '';
+        importError.style.display = 'none';
+        importError.textContent = '';
+        importModal.classList.add('open');
+        setTimeout(function() { importTextarea.focus(); }, 80);
+      }
+
+      function closeImportModal() {
+        importModal.classList.remove('open');
+      }
+
+      document.getElementById('import-json-btn').addEventListener('click', openImportModal);
+      document.getElementById('import-close-x').addEventListener('click', closeImportModal);
+      document.getElementById('import-cancel-btn').addEventListener('click', closeImportModal);
+      importModal.addEventListener('click', function(e) { if (e.target === importModal) closeImportModal(); });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeImportModal();
+        }
+      });
+
+      document.getElementById('import-submit-btn').addEventListener('click', async function() {
+        var raw = importTextarea.value.trim();
+        if (!raw) {
+          importError.textContent = 'Please paste some JSON first.';
+          importError.style.display = 'block';
+          return;
+        }
+
+        var json;
+        try {
+          json = JSON.parse(raw);
+        } catch (e) {
+          importError.textContent = 'Invalid JSON: ' + e.message;
+          importError.style.display = 'block';
+          return;
+        }
+
+        // Find the children array
+        var children = null;
+        if (json && json.data && Array.isArray(json.data.children)) {
+          children = json.data.children;
+        } else if (Array.isArray(json)) {
+          for (var i = 0; i < json.length; i++) {
+            var item = json[i];
+            if (item && item.data && Array.isArray(item.data.children)) {
+              children = item.data.children;
+              break;
+            }
+          }
+        }
+
+        if (!children || children.length === 0) {
+          importError.textContent = 'Could not find data.children. Make sure this is a Reddit search result JSON.';
+          importError.style.display = 'block';
+          return;
+        }
+
+        function extractYtId(url) {
+          if (!url) return null;
+          var m = url.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+          if (m) return m[1];
+          m = url.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+          if (m) return m[1];
+          m = url.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/);
+          if (m) return m[1];
+          return null;
+        }
+
+        var addedCount = 0;
+
+        for (var ci = 0; ci < children.length; ci++) {
+          var child = children[ci];
+          var post = child.data || child;
+          if (!post) continue;
+
+          var videoId = extractYtId(post.url);
+          if (!videoId && post.media_embed && post.media_embed.content) {
+            var unescaped = htmlUnescape(post.media_embed.content);
+            videoId = extractYtId(unescaped);
+          }
+          if (!videoId || VIDEO_DATA[videoId]) continue;
+
+          // Clean title
+          var title = '';
+          if (post.secure_media && post.secure_media.oembed && post.secure_media.oembed.title) {
+            title = post.secure_media.oembed.title;
+          } else {
+            title = (post.title || '').replace(/^\[FRESH VIDEO\]\s*/i, '').replace(/^\[FRESH\]\s*/i, '').trim() || 'Untitled';
+          }
+
+          var timestamp = Math.floor(post.created_utc || 0) || Math.floor(Date.now() / 1000);
+
+          VIDEO_DATA[videoId] = title;
+          VIDEO_DATES[videoId] = timestamp;
+          if (post.score != null) VIDEO_SCORES[videoId] = post.score;
+          persistImportedExtra(videoId, title, timestamp, post.score != null ? post.score : null);
+          addedCount++;
+        }
+
+        rebuildVideosArray();
+        renderList(searchInput.value);
+        closeImportModal();
+
+        if (addedCount > 0) {
+          showToast('\u2713 Added ' + addedCount + ' new video' + (addedCount === 1 ? '' : 's'), 'success');
+        } else {
+          showToast('No new videos found', 'success');
+        }
+      });
+
+      // Debounced search
+      var searchTimeout;
+      searchInput.addEventListener('input', function () {
+        var val = this.value;
+        clearBtn.classList.toggle('hidden', val.length === 0);
+
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function() {
+          renderList(val);
+        }, 200);
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        renderList();
+        searchInput.focus();
+      });
+
+      clearAllWatchedBtn.addEventListener('click', function() {
+        clearAllWatched();
+      });
+
+      function updateLastUpdatedLabel(ts) {
+        var el = document.getElementById('last-updated-label');
+        if (!el) return;
+        if (!ts) {
+          el.textContent = '';
+          return;
+        }
+        el.textContent = 'Auto-checked ' + timeAgo(ts).toLowerCase();
+        el.title = new Date(ts * 1000).toString();
+      }
+
+      // Initial render: pull the latest data.json (kept fresh by the scheduled
+      // GitHub Action), then layer in local watched-state and any manually
+      // imported extras before rendering.
+      async function init() {
+        try {
+          var resp = await fetch('data.json', { cache: 'no-store' });
+          if (resp.ok) {
+            var json = await resp.json();
+            VIDEO_DATA = json.videos || {};
+            VIDEO_DATES = json.dates || {};
+            VIDEO_SCORES = json.scores || {};
+            updateLastUpdatedLabel(json.last_updated);
+          }
+        } catch (e) {
+          console.error('Failed to load data.json', e);
+        }
+
+        try { loadWatched(); } catch (e) { /* first-time visitors have no data */ }
+        try { loadImportedExtras(); } catch (e) { /* silent */ }
+
+        rebuildVideosArray();
+
+        try {
+          renderList();
+        } catch(e) {
+          // Last-resort fallback: try rendering with empty state
+          try {
+            watchedSet = new Set();
+            renderList();
+          } catch(e2) { /* give up */ }
+        }
+
+        safeCreateIcons();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
